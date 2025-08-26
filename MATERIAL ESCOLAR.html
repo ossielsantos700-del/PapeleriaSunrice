@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Escolar</title>
+    <style>
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #ff6b6b;
+            --accent-color: #4ecdc4;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3573f9b9-54e7-4c0e-8b39-7cad80d2b924.png') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e55c5c;
+            transform: translateY(-2px);
+        }
+
+        /* Categorías */
+        .categories {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.1);
+        }
+
+        .category-content {
+            padding: 1.5rem;
+        }
+
+        .category-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Productos Destacados */
+        .featured-products {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon {
+            background-color: var(--accent-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+
+        /* Contacto */
+        .contact {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .category-grid,
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mejoras visuales para el logo */
+        .logo-highlight {
+            outline: rgb(0, 0, 0) dotted 3px;
+            outline-offset: 1px;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .logo-highlight:hover {
+            outline-color: var(--secondary-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo logo-highlight">SUN<span>RICE</span></a>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content animate">
+                <h1>Material Escolar</h1>
+                <p>El material escolar es indispensable para el aprendizaje y la creatividad de estudiantes de todas las edades. En nuestra papelería encontrarás una amplia variedad de artículos diseñados para acompañar cada etapa educativa: desde cuadernos resistentes y de diseños modernos, bolígrafos y lápices ergonómicos para una escritura cómoda, hasta colores, crayones y marcadores que fomentan la expresión artística.
+
+                También contamos con mochilas prácticas y duraderas, reglas, pegamentos, tijeras seguras para niños, carpetas organizadoras y calculadoras que facilitan las tareas diarias. Todos nuestros productos combinan calidad, funcionalidad y estilo, garantizando que cada alumno esté preparado para el regreso a clases o cualquier proyecto escolar.
+
+                Con nuestro material escolar, aprender será una experiencia más ordenada, productiva y divertida.</p>
+                <a href="#productos" class="btn">Ver Productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Productos</h2>
+            <div class="products-grid-container" style="position: relative;">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando productos...</p>
+                </div>
+                <div class="product-grid" id="products-container">
+                    <!-- Los productos se cargarán dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Estamos aquí para ayudarte</h2>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>CHUNUNTZEN 2, EN CALLE EL CHALAHUITE SN</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>8136988293</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>papeleriasunrice@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>Lun-Sáb: 8:00 AM - 8:00 PM<br>Dom: 9:00 AM - 6:00 PM</div>
+                    </div>
+                </div>
+
+                <div class="contact-form animate">
+                    <h3>Envíanos un Mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SUNRICE Papelería</h3>
+                    <p>Tu destino para todos los materiales escolares y de oficina. Calidad, precio y servicio excepcional.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#nosotros">Sobre Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <p>Mantente conectado con nosotros en redes sociales</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">FB</a>
+                        <a href="#" class="social-link">IG</a>
+                        <a href="#" class="social-link">TW</a>
+                        <a href="#" class="social-link">YT</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Suscríbete para recibir ofertas exclusivas</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" placeholder="Tu correo electrónico" required>
+                        </div>
+                        <button type="submit" class="btn btn-sm">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 SUNRICE Papelería. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navegación móvil
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav ul');
+            const loadingElement = document.querySelector('.loading');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+
+            // Mostrar loading inicialmente
+            loadingElement.style.display = 'block';
+
+            // Animaciones al hacer scroll
+            const animateElements = document.querySelectorAll('.animate');
+            
+            function checkScroll() {
+                animateElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+
+            // Inicializar opacidad para animaciones
+            animateElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            });
+
+            window.addEventListener('scroll', checkScroll);
+            checkScroll();
+
+            const productsContainer = document.getElementById('products-container');
+            
+            setTimeout(() => {
+                loadingElement.style.display = 'none';
+                
+                // Productos 
+                const products = [
+                    {
+                        name: 'Cuaderno Scribe de Raya',
+                        price: '$25.00',
+                        image: 'cuaderno de raya.jpg',
+                        alt: 'Cuaderno Scribe con 100 páginas rayadas, perfecto para estudiantes de todos los niveles',
+                        badge: 'Oferta'
+                    },
+                    {
+                        name: 'Cuaderno Scribe de Cuadro',
+                        price: '$25.00',
+                        image: 'cuaderno de cuadro.jpg',
+                        alt: 'Cuaderno Scribe con 100 páginas cuadriculadas, perfecto para estudiantes de todos los niveles',
+                        badge: 'Oferta'
+                    },
+                    {
+                        name: 'Cuaderno Scribe Doble Raya',
+                        price: '$25.00',
+                        image: 'cuaderno doble raya.jpg',
+                        alt: 'Cuaderno Scribe con 100 páginas doble raya, perfecto para estudiantes de todos los niveles',
+                        badge: 'Oferta'
+                    },
+                    {
+                        name: 'Cuaderno Scribe Cuadro Alemán',
+                        price: '$35.00',
+                        image: 'cuaderno cuadro aleman.jpg',
+                        alt: 'Cuaderno Scribe con 100 páginas cuadro aleman, perfecto para estudiantes de todos los niveles',
+                        badge: 'Nuevo'
+                    },
+                    {
+                        name: 'Set de Lapiceros',
+                        price: '$45.50',
+                        image: 'lapiceros.jpg',
+                        alt: 'Set de 12 lapiceros de colores variados con punta fina y tinta de secado rápido',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Mochila Escolar',
+                        price: '$245.00',
+                        image: 'mochila.jpg',
+                        alt: 'Mochila escolar resistente al agua con múltiples compartimentos y soporte para laptop',
+                        badge: 'Oferta'
+                    },
+                    {
+                        name: 'Calculadora Básica',
+                        price: '$60.00',
+                        image: 'calculadora basica.jpg',
+                        alt: 'Calculadora basica con pantalla LCD y funciones para matemáticas',
+                        badge: ''
+                    },
+                    {
+                        name: 'Lapiz Mirado #2',
+                        price: '$8.00',
+                        image: 'lapiz.jpg',
+                        alt: 'Lapiz mirado del #2 util para alumnos de todos los niveles',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Lápiz Adhesivo Dixon 36g',
+                        price: '$44.00',
+                        image: 'resistol 36.jpg',
+                        alt: 'Ideal para tela papel fotografía y más este adhesivo es esencial en cualquier oficina hogar o espacio creativo.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Lápiz Adhesivo Dixon 21g',
+                        price: '$33.00',
+                        image: 'resistol 21.jpg',
+                        alt: 'Ideal para tela papel fotografía y más este adhesivo es esencial en cualquier oficina hogar o espacio creativo.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Lápiz Adhesivo Dixon 8g',
+                        price: '$12.00',
+                        image: 'resistol 8.jpg',
+                        alt: 'Ideal para tela papel fotografía y más este adhesivo es esencial en cualquier oficina hogar o espacio creativo.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Juego de geometría maped colors 5 pzas',
+                        price: '$52.00',
+                        image: 'juego geometrico.jpg',
+                        alt: 'Juego de Geometría Consigue un regreso a clases fantástico con el diseño multicolor y alta precisión del nuevo juego de geometría Maped Academic Colors.',
+                        badge: 'Popular'
+                    },
+                     {
+                        name: 'Borrador Blanco PELIKAN, Individual',
+                        price: '$4.00',
+                        image: 'borrador.jpg',
+                        alt: 'Es una excelente opción para eliminar esos errores al escribir, es práctico y fácil de llevar a todas partes, es excelente para llevar a tus exámenes.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Sacapuntas Plástico Sencillo',
+                        price: '$6.00',
+                        image: 'sacapuntas.jpg',
+                        alt: 'Sacapuntas de plástico, perfecto para todo tipo de lápices y colores. , ¡No te quedes sin uno!.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Pegamento BULLY 55 G ',
+                        price: '$20.00',
+                        image: 'resistol l.jpg',
+                        alt: 'Pegamento escolar para cartulina, migajón y madera.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Tijera Maped 473115 Seguridad 13Cm',
+                        price: '$15.00',
+                        image: 'tijeras.jpg',
+                        alt: 'Es indispensable para complementar la lista de útiles escolares.',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Caja Grande de Colores Mapita',
+                        price: '$42.00',
+                        image: 'colores grande.jpg',
+                        alt: 'Dixon - Dixon Pack 10 - Colores Mapita Con 12 Pzas',
+                        badge: 'Popular'
+                    },
+                    {
+                        name: 'Caja Chica de Colores Mapita',
+                        price: '$22.00',
+                        image: 'colores chico.jpg',
+                        alt: 'Paquete C/10 Caja Colores Dixon Mapita 102 C/12',
+                        badge: 'Popular'
+                    }
+                ];
+
+                products.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card animate';
+                    productCard.innerHTML = `
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.alt}">
+                            ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-price">${product.price}</div>
+                            <div class="product-actions">
+                                <button class="btn btn-sm">Comprar</button>
+                                <button class="btn btn-sm btn-outline">Detalles</button>
+                            </div>
+                        </div>
+                    `;
+                    productsContainer.appendChild(productCard);
+                });
+
+                setTimeout(checkScroll, 100);
+            }, 1500);
+
+            // Formulario de contacto
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+
+                const formData = new FormData(contactForm);
+                
+
+                alert('¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.');
+                contactForm.reset();
+            });
+
+            // Newsletter
+            const newsletterForm = document.getElementById('newsletterForm');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('¡Gracias por suscribirte a nuestro newsletter de SUNRICE!');
+                newsletterForm.reset();
+            });
+
+            // Smooth scrolling para enlaces de navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
